@@ -1,0 +1,584 @@
+
+/*---VARIABLES DE COLOR - Paleta elegida---*/
+/*Se utiliza el selector :root para declarar variables personalizadas de CSS. Pone la paleta de colores en un solo lugar, lo que facilita el mantenimiento del código y asegura la coherencia visual en toda la web usando var().*/
+:root {
+    --bg-color: #F5F0E6;      /* Beige claro (Blanco roto) */
+    --accent-mint: #BEEFDA;   /* Verde menta */
+    --accent-pink: #f6b0c0;   /* Rosa pastel */
+    --accent-lila: #DCC8F0;   /* Lavanda */
+    --shadow-lila:#5c3c7c;    /* Lila oscuro*/
+    --text-dark: #4A4A4A;     /* Gris oscuro para letra */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    /* #DCC8F0 color Lavanda de la imagen con grano/ruido de fondo*/
+}
+
+
+
+/*---TIPOGRAFIA---*/
+/*Se usa @font-face para importar las fuentes Montserrat y Poppins directamente desde los archivos locales del proyecto. Esto garantiza que la web se vea exactamente igual en cualquier ordenador, sin depender de si el usuario tiene las fuentes instaladas o de una conexión externa*/
+
+/*Letra de titulos*/
+@font-face {
+    font-family: 'Montserrat'; 
+    src: url('fonts/montserrat/Montserrat-Black.ttf');
+    font-weight: 800;
+    font-style: normal;
+}
+
+/*Letra de texto*/
+@font-face {
+    font-family: 'Poppins';
+    src: url(fonts/poppins/Poppins-Regular.ttf);
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+
+/*---ESTILOS GENERALES - Aplicación de fondo con grano y tipografía---*/
+body{
+    padding: 20px; /*Margen de seguridad lateral para que nada toque los bordes*/
+    max-width: 1300px;/*Limite del ancho máximo para que el diseño no se deforme en pantallas gigantes*/
+    margin: 0 auto; /*Centra todo el bloque del body en la pantalla*/
+   
+    background-color: var(--bg-color);
+    background-image: url('imagenes/fondo.jfif');
+    background-attachment: fixed;/*Fija la imagen*/
+    font-family: 'Poppins'; /*Tipografia usada*/
+    color: var(--text-dark); /*Color texto*/
+    line-height: 1.6; /*La altura de cada línea de texto es 1.6 veces el tamaño de la fuente (font-size) actual*/
+
+    /*---TITULOS---*/
+    /*Titulos de las secciones*/
+    h2{
+        color: var(--text-dark);
+        text-shadow: 2px 2px 3px rgb(226, 117, 219); /*Crea sombra en la letra*/
+        font-family: 'Montserrat', sans-serif;/*Tipografia de los titulos de las secciones*/
+    }  
+}
+
+
+
+/*---ICONOS---*/
+/*Contenedor de los iconos. Afecta a los del footer pero tambien a los del principio de la pagina web*/
+.contenedor-iconos{
+    display: flex;
+    justify-content: end;
+    
+}
+
+/*Iconos en particular*/
+
+.icono-github{
+    width: 60px;  /*Ajusta el ancho*/
+    height: 60px; /*Ajusta la altura*/
+    object-fit: contain; /*Asegura que no se deforme*/
+    margin: 8px;
+}
+.icono-linkedin{
+    width: 50px;  /*Ajusta el ancho*/
+    height: 50px; /*Ajusta la altura*/
+    object-fit: contain; /*Asegura que no se deforme*/
+    margin: 8px;
+    margin-top: 12px;
+}
+.icono-email{
+    width: 50px;  /*Ajusta el ancho según se necesite*/
+    height: 50px; /*Ajusta la altura según se necesite*/
+    object-fit: contain; /*Asegura que no se deforme*/
+    margin: 8px;
+    margin-top: 12px;
+}
+
+
+
+/*---FOTO Y DESCRIPCIÓN---*/
+/*Contenedor foto y descripcion*/
+.contenedor-foto-descripcion{
+    display: flex;
+    flex-direction: row; /*Alinea los elementos en horizontal*/
+    align-items: center; /*Centra verticalmente el texto respecto a la foto*/
+    justify-content: flex-start; /*Alinea todo al inicio de la izquierda*/
+    margin-top: 40px; /*Añade el espacio en el borde superior*/
+    margin-bottom: 40px; /*Añade el espacio en el borde inferior*/
+}
+/*Foto circular*/
+#foto-cv{
+    max-width: 25%; /*Como maximo de ancho será un 25%*/
+    max-height: 25%; /*Como maximo de alto será un 25%*/
+    border-radius: 50%; /*La convierte en un circulo*/
+    object-fit: cover;  /*Centra y recorta la imagen para que no se estire*/
+    border: 1px solid var(--shadow-lila); /*Borde solido de 1px*/
+    box-shadow: 7px 5px 10px var(--shadow-lila); /*Sombra difuminada: horizontal, vertical, difuminado, color*/
+}
+
+#descripcion{
+    flex: 1; /*Permite que el texto ocupe el espacio restante*/
+    margin-left: 60px; 
+    /*Nombre*/
+    h1{
+        font-family: 'Montserrat', sans-serif; /*Tipografia del nombre de la autora*/
+        font-size: 2.5rem; /*Tamaño grande para el nombre*/
+    }
+    /*Descripción*/
+    p{
+        margin-top: 10px;
+        font-size: 1.1rem; /*Tamaño de la fuente*/
+        max-width: 900px; /*Evita que las líneas de texto sean demasiado largas, como maximo 900px*/
+    }
+}
+
+
+
+/*---FORMACIÓN ACADÉMICA---*/
+/*Aplica un diseño de card con bordes redondeados, bordes de color lila y una sombra sólida. Hace una transición suave (transition) para crear un efecto de hover donde la tarjeta crece ligeramente y cambia de color, mejorando la interactividad.*/
+.card-formacion{
+    background-color: var(--bg-color) ; /*Color plano para que destaque sobre el fondo*/
+    border: 4px solid var(--accent-mint);
+    padding: 10px 20px; /*10px arriba/abajo y 20px a los lados*/
+    border-radius: 15px; /*Redondea las esquinas en 15px*/
+    margin: 10px 0; /*Margen vertical para separarlas entre sí*/
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; /*Para el efecto hover*/
+    box-shadow: 5px 5px 3px var(--shadow-lila); /*Sombra: horizontal, vertical, difuminado, color*/
+    margin:12px;
+
+    /*Ajuste del tamaño del texto dentro para que no fuerce mucha altura */
+    h3{
+        margin: 5px 0; /*Espacio alrededor del título*/
+        font-size: 1.1rem;
+    }
+    p{
+        margin: 2px 0;
+        font-size: 0.9rem;
+    }
+}
+
+/*Efecto hover - Feedback visual al pasar el ratón*/
+.card-formacion:hover{
+    transform: translateY(-1px) scale(1.02); /*Mueve el elemento 1 píxel hacia arriba (eje Y negativo) desde su posición original y amplía (aumenta el tamaño) el elemento al 102% de su tamaño original, haciéndolo un 2% más grande.*/
+    box-shadow: 0px 3px 3px var(--shadow-lila);
+    border-color: var(--accent-pink);
+}
+
+
+
+/*---EXPERIENCIA---*/
+/*Usa un contenedor con flex-wrap: wrap para que las tarjetas de experiencia se adapten al ancho de la pantalla (responsive). Las tarjetas tienen un ancho máximo definido y usan columnas flex internas para organizar el cargo, la empresa y las fechas.*/
+
+/*Contenedor de toda la sección Experiencia, incluyendo titulo*/
+.experiencia{
+    margin-top:70px;
+}
+/*Contenedor de la sección Experiencia, sin incluir titulo*/
+.contenedor-experiencia{
+    display: flex;
+    flex-wrap: wrap; /*Para que bajen si no caben*/
+    justify-content: space-evenly; 
+    margin-top: 20px;  
+    
+    /* Márgenes laterales negativos para compensar */
+    margin-left: -15px;
+    margin-right: -15px;/*Compensa los márgenes laterales de las cards*/
+    
+}
+/*La etiqueta individual*/
+.card-experiencia{
+    background-color: var(--bg-color) ; /*Color plano para que destaque sobre el fondo*/
+    border: 4px solid var(--accent-pink);
+    padding: 20px; /*10px arriba/abajo y 20px a los lados*/
+    border-radius: 15px;
+    margin: 10px 0; /*Margen vertical para separarlas entre sí*/
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; /*Para el efecto hover*/
+    box-shadow: 5px 5px 3px var(--shadow-lila); /*Sombra difuminada: horizontal, vertical, difuminado, color*/
+    margin:12px;
+    max-width: 500px;
+    min-width: 300px; /*Para que en móvil pasen a una sola columna*/
+    display:flex;
+    flex-direction: column;
+
+    /*Ajuste del tamaño del texto dentro para que no fuerce mucha altura */
+    h3{
+        margin: 5px 0; /*Espacio alrededor del título*/
+        font-size: 1.1rem;
+        
+    }
+    p{
+        margin: 2px 0;
+        font-size: 0.9rem;
+    }
+}
+/*Empresa en la card*/
+.empresa{
+    font-weight: bold; /*Pone en negrita la fuente*/
+}
+/*Ajuste de la card en la descripcion para que quede centrado*/
+#amiga-space{
+    margin-top: 20px; 
+    padding-top: 10px; /*Espacio mínimo de seguridad*/
+}
+
+/* Efecto hover - Feedback visual al pasar el ratón */
+.card-experiencia:hover{
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0px 3px 3px var(--shadow-lila);
+    border-color: var(--accent-mint);
+}
+
+
+/*---CONOCIMIENTOS TÉCNICOS---*/
+/*Crea las barras de habilidades. La clase .barra hace de fondo grisáceo, y la clase .nivel es la barra coloreada que indica el porcentaje. Mediante clases específicas (como .html, .sql, .after), se define el ancho exacto (width) que representa el dominio de cada herramienta y el porcentaje relleno.*/
+
+/*Contenedor de toda la seccion de Conocimientos Técnicos, incluyendo titulo*/
+.conocimientos{
+    margin-top:30px;
+}
+/*Contenedor de la sección de Conocimientos Técnicos, sin incluir titulo*/
+.contenedor-conocimientos{
+    display: flex;
+    flex-direction: row; /*En pantallas grandes (por defecto),permite que se estiren en una fila*/
+    flex-wrap: nowrap; /*Evita que salten de línea en el ordenador*/
+    justify-content: space-between;
+    gap: 30px; /*Crea espacio entre las columnas*/
+}
+
+.skill {
+    margin-bottom: 25px;
+    flex: 1; /*Cada bloque ocupará el 33% (un tercio) de la pantalla en PC*/
+    width: 80%; /*Ocupan el 80% de todo el ancho de su columna */
+    max-width: none;
+}
+
+/*Cada barra*/
+.barra{
+    background-color: #8f568d6f;
+    height: 10px; 
+    border-radius: 6px;
+    overflow: hidden; /*Corta el contenido si se desborda*/
+}
+/*Nivel de la barra*/
+.nivel{
+    height: 100%; 
+    border-radius: 6px;
+}
+
+
+/*---Skills de desarrollo web---*/
+
+/*Skill HTML5, CSS3, Flexbox*/
+.html{ 
+    width: 70%; /*Porcentaje relleno*/
+    background-color: #9e58ae;
+}
+/*Skill sql*/
+.sql{
+    width: 60%; 
+    background-color: #9e58ae;
+
+}
+
+/*---Skills de Diseño y Produccion Visual---*/
+
+/*Skill After Effects*/
+.after{
+    width: 85%; 
+    background-color: #9e58ae;
+}
+/*Skill Photoshop*/
+.photoshop{
+    width: 90%; 
+    background-color: #9e58ae;
+}
+/*Skill Figma*/
+.figma{
+    width: 50%; 
+    background-color: #9e58ae;
+}
+
+
+/*---Skills metodología y organización---*/
+
+/*Skill documentación*/
+.documentacion{
+    width: 70%; 
+    background-color: #9e58ae;
+}
+/*Skill UX/UI*/
+.ux_ui{
+    width: 60%; 
+    background-color: #9e58ae;
+}
+
+/*Media Query de Conocimientos Técnicos*/
+@media (max-width: 768px) {
+    .contenedor-conocimientos {
+        flex-direction: column; /*Apila las secciones verticalmente*/
+        align-items: center;
+    }
+
+    .skill {
+        width: 100%; /*En móvil, que las barras usen todo el ancho disponible*/
+        max-width: 400px; /*Para que no sean infinitamente largas en tablets*/
+    }
+}
+
+
+
+/*---HABILIDADES soft---*/
+/*Controla las aptitudes personales representándolas como píldoras o etiquetas. Se utiliza display: inline-block para que el fondo se ajuste al texto y un diseño de bordes redondeados. El efecto hover cambia el color de fondo y de la sombra para dar feedback al usuario*/
+
+/*Contenedor que agrupa las etiquetas*/
+.contenedor-habilidades{
+    display: flex;
+    flex-wrap: wrap; /*Para que si no caben, salten a la siguiente línea*/
+    justify-content: flex-start; /*Alineadas a la izquierda*/
+    margin: 10px 0;
+}
+
+/*La etiqueta individual*/
+.habilidad{
+    /*Ajuste exacto al texto*/
+    display: inline-block; 
+    padding: 8px 18px;
+    margin: 6px; 
+    
+    /*Estilo visual*/
+    background-color: var(--bg-color);
+    border: 3px solid rgb(193, 157, 187);
+    border-radius: 20px; /*Forma de píldora redondeada*/
+    
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--shadow-lila);
+    
+    cursor: default; /*Que no parezca que se clica*/
+    
+    box-shadow: 2px 2px 2px var(--accent-lila); /*Sombra sólida*/
+}
+
+.habilidad:hover{
+    background-color: var(--accent-lila); /*Cambia al color lila*/
+    border-color: var(--accent-mint);
+    box-shadow: 4px 4px 1px var(--shadow-lila); /*Sombra cambia de color al lila oscuro*/
+}
+
+
+/*---TRABAJOS PROFESIONALES---*/
+/*Galería de tarjetas para los proyectos visuales. Cada card contiene un contenedor de imagen con un alto fijo donde las fotos se ajustan con object-fit: cover para no deformarse. Al pasar el ratón (hover), las tarjetas hacen una animación de flotado hacia arriba y aumentan su escala.*/
+/*Contenedor de toda la seccion de Conocimientos Técnicos, incluyendo titulo*/
+.trabajos{
+    margin-top:50px;
+}
+/*El contenedor de las cards*/
+.contenedor-cards-trabajos{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+/*La card*/
+.card-trabajos{
+    flex: 0 1 350px; /*Ancho base de 350px*/
+    min-height: 250px; /*Altura menor que el ancho para que sea rectangular*/
+    margin: 15px;
+    background-color: var(--bg-color);
+    border: 3px solid var(--accent-mint);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+    
+
+    /*Organiza el contenido en columna*/
+    a{
+        display: flex;
+        flex-direction: column; /*Imagen arriba, texto abajo*/
+        text-decoration: none;
+        height: 100%; /*Para que ocupe toda la card*/
+    }
+
+}
+
+/*Contenedor de la imagen: para darle un aire "galería"*/
+.imagen-contenedor{
+    width: 100%;
+    height: 200px;
+    background-color: #f0f0f0;  /*Fondo neutro por si la imagen es pequeña*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /*Margen interno para que la imagen no toque los bordes*/
+    box-sizing: border-box; /*Para que el padding no rompa el tamaño*/
+    overflow: hidden; /*Corta lo que sobresalga al ampliar*/
+}
+/*Imagen dentro de la card*/
+.imagen-contenedor img{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover; /*No recorta, encoge la imagen manteniendo su proporción*/
+    border-radius: 8px; /*Bordes redondeados para la imagen*/
+   
+}
+
+/*Efecto hover */
+.card-trabajos:hover {
+    /*scale(1.1) aumenta el tamaño un 10%*/
+    /*translateY para que parezca que flota hacia el usuario*/
+    transform: translateY(-10px) scale(1.1);
+    box-shadow: 7px 15px 10px var(--text-dark);
+    border-color: var(--accent-pink);
+    cursor: pointer;
+    z-index: 10; /*Asegura que la card que crece se ponga por encima de las demás*/
+}
+
+/*Zona de texto debajo de la imagen*/
+.info-trabajo {
+    padding: 5px 15px 15px 15px;
+    text-align: center; /*Centra el texto para que quede más simétrico*/
+   
+    /*Titulo de la card, tipo de formato de la animación*/
+    h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: var(--text-dark);
+    }
+    
+    /*Descripcion del tipo de animación*/
+    p {
+        margin: 5px 0 0 0;
+        font-size: 0.90rem;
+        color: #666;
+    }
+}
+
+
+/*---FORMULARIO---*/
+/*Define el estilo de la sección de contacto. Usa Flexbox para separar el texto del formulario. Los campos de entrada (input) y el área de texto (textarea) están estilizados con bordes lila, y cambian su color de borde y sombra gracias al selector :focus cuando el usuario hace clic en ellos para escribir.*/
+#contenedor-contacto{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    
+}
+.contacto-texto{
+    flex: 1 1 300px; /*Crece y se ajusta*/
+    margin-right: 40px; /*Espacio respecto al formulario*/
+    display: flex;
+    flex-direction: column;
+    
+    /*Margen del titulo*/
+    h2{
+        margin-bottom: 8px;
+    }
+    /*Margen del parrafo*/
+    p{
+       margin-top: 0; /*Elimina el espacio superior del parrafo*/
+       align-self: start;
+    }
+}
+
+/*Contenedor del formulario*/
+#form{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    margin-top: 80px;
+    margin-bottom: 20px;
+    margin-right: 30px;
+}
+/*Estilo general para el campo de nombre y textarea*/
+input[type=text], select, textarea{
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--accent-lila);
+    border-radius: 10px;
+    box-sizing: border-box; /*Asegura que el padding no afecte el ancho*/
+    margin: 8px 0; /*Margen superior/inferior*/
+    min-width: 600px;
+}
+
+/* Cambiar estilo al hacer clic o seleccionar en el nombre o textarea*/
+input[type="text"]:focus, select:focus, textarea:focus{
+    border-color: var(--shadow-lila); /*Borde lila oscuro al enfocar*/
+    outline: none; /*Quitar contorno por defecto*/
+    box-shadow: 0 0 5px var(--shadow-lila); /*Sombra ligera*/
+}
+
+/*Estilo general para el campo de email*/
+input[type="email"]{
+    width: 100%; /*Ancho completo*/
+    padding: 12px; /*Espaciado interno*/
+    margin: 8px 0; /*Margen superior/inferior*/
+    border: 2px solid var(--accent-lila); /*Borde lila*/
+    border-radius: 8px; /*Bordes redondeados*/
+    box-sizing: border-box; /*Asegura padding no aumente ancho*/
+    min-width: 600px;
+}
+
+/*Cambiar estilo al hacer clic o seleccionar en el email*/
+input[type="email"]:focus{
+    border-color: var(--shadow-lila); /*Borde lila oscuro al enfocar*/
+    outline: none; /*Quitar contorno por defecto*/
+    box-shadow: 0 0 5px var(--shadow-lila); /*Sombra ligera*/
+}
+/*Estilo del botón de enviar mensaje*/
+button{
+    background-color: rgb(236, 195, 230);
+    color: var(--shadow-lila);
+    font-weight: bold;
+    padding: 10px 15px;
+    border: 2px solid var(--shadow-lila);
+    border-radius: 8px;
+    cursor: pointer;
+}
+/*Hover del boton de enviar*/
+button:hover {
+    background-color: var(--shadow-lila);
+    color: var(--accent-lila);
+     border: 2px solid var(--accent-pink);
+}
+
+/*Media Query para pantallas pequeñas*/
+@media (max-width: 769px) {
+    #contenedor-contacto {
+        flex-direction: column;
+        margin-bottom: 30px;
+    }
+
+    .contacto-texto {
+        margin-right: 0;
+        margin-bottom: -50px;
+        text-align: center;
+    }
+
+    #form {
+        align-items: center;
+        margin-right: 0;
+        margin-top: -50px;
+        width: 100%;
+    }
+
+    input[type=text], 
+    input[type="email"], 
+    textarea {
+        min-width: 100%; /*Esto anula el min-width de 600px que hay arriba para adaptarlo a pantallas mas pequeñas*/
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+
+/*---FOOTER---*/
+/*Crea el diseño de la parte final de la web. Usa justify-content: space-between para separar el nombre de la autora de los iconos o textos, y utiliza align-self: flex-end para que el párrafo se alinee perfectamente en la base del contenedor.*/
+footer{
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+
+    p{
+        align-self: flex-end;
+    }
+}
+
